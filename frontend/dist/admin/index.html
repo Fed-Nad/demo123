@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>診所管理後台</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="admin">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="brand"><span id="clinic-name">診所</span><small>管理後台</small></h1>
+      <span class="spacer"></span>
+      <span class="user hidden" id="user-box">
+        <span id="user-name"></span>
+        <button type="button" class="btn small secondary" id="logout-btn">登出</button>
+      </span>
+    </div>
+  </header>
+
+  <nav class="tabs hidden" id="admin-tabs" aria-label="管理功能">
+    <div class="tabs-inner">
+      <button class="tab" data-view="schedules">診次管理</button>
+      <button class="tab" data-view="appointments">掛號查詢</button>
+      <button class="tab" data-view="doctors">醫師</button>
+      <button class="tab" data-view="weekly">週班表</button>
+      <button class="tab" data-view="holidays">休診日</button>
+      <button class="tab" data-view="settings">診所設定</button>
+      <button class="tab" data-view="users">帳號</button>
+      <button class="tab" data-view="logs">操作紀錄</button>
+    </div>
+  </nav>
+
+  <main id="app">
+    <noscript><div class="alert danger">請開啟瀏覽器的 JavaScript。</div></noscript>
+    <p class="muted">載入中…</p>
+  </main>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/admin.js"></script>
+</body>
+</html>

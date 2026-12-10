@@ -1,0 +1,44 @@
+HELP.md
+.env
+Patients-test.sql
+target/
+.m2-elasticsearch/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### 部署產生的檔案 ###
+backups/*.sql.gz
+backups/*.tmp
+
+# .env 的備份或替換版本（含密碼與金鑰）
+.env.*
+!.env.example

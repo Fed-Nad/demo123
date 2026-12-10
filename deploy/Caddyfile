@@ -1,0 +1,27 @@
+# 反向代理與 HTTPS。SITE_ADDRESS 設為診所網域（例如 clinic.example.com）時，
+# Caddy 會自動向 Let's Encrypt 申請並續約憑證；本機測試可用 localhost（使用 Caddy 內建憑證）。
+{$SITE_ADDRESS:localhost} {
+	encode gzip
+
+	# 後端 API（Spring Boot context-path = /api）
+	handle /api/* {
+		reverse_proxy app:8080
+	}
+
+	# 前端網站：/ 為病患掛號頁，/admin/ 為管理後台（檔案在 frontend/dist）
+	handle {
+		root * /srv/frontend
+		try_files {path} {path}/index.html /index.html
+		header Cache-Control "no-cache"
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+}

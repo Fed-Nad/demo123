@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>網路掛號</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="brand"><span id="clinic-name">診所</span><small>網路掛號</small></h1>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="功能">
+    <div class="tabs-inner" role="tablist">
+      <button class="tab" role="tab" data-view="book">線上掛號</button>
+      <button class="tab" role="tab" data-view="lookup">查詢／取消掛號</button>
+      <button class="tab" role="tab" data-view="doctors">醫師介紹</button>
+      <button class="tab" role="tab" data-view="hours">門診時間</button>
+    </div>
+  </nav>
+
+  <main>
+    <noscript><div class="alert danger">請開啟瀏覽器的 JavaScript 才能使用網路掛號。</div></noscript>
+    <section id="view-book" class="view" aria-label="線上掛號"></section>
+    <section id="view-lookup" class="view hidden" aria-label="查詢／取消掛號"></section>
+    <section id="view-doctors" class="view hidden" aria-label="醫師介紹"></section>
+    <section id="view-hours" class="view hidden" aria-label="門診時間"></section>
+  </main>
+
+  <footer class="site">
+    <span id="footer-name">診所</span>・網路掛號僅供預約，看診時請攜帶健保卡。<br>
+    <a href="/privacy.html">個人資料蒐集告知事項</a>
+  </footer>
+
+  <script src="/assets/common.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
