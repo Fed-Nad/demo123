@@ -302,7 +302,7 @@ class AdminFlowTest extends IntegrationTestBase {
         List<Map<String, Object>> slots = List.of(
                 Map.of("timeSlot", "MORNING", "startTime", "09:00", "endTime", "12:00", "bookingCutoff", "08:00"),
                 Map.of("timeSlot", "AFTERNOON", "startTime", "14:00", "endTime", "17:00", "bookingCutoff", "12:00"),
-                Map.of("timeSlot", "EVENING", "startTime", "18:00", "endTime", "21:00", "bookingCutoff", "17:00"));
+                Map.of("timeSlot", "EVENING", "startTime", "18:30", "endTime", "21:30", "bookingCutoff", "17:30"));
         Map<String, Object> weekdaysOnly = Map.of("clinicName", "測試診所", "openWeekdays", List.of(1, 2, 3, 4, 5),
                 "weeksAhead", 8, "defaultCapacity", 20, "maxCapacity", 50, "timeSlots", slots);
 

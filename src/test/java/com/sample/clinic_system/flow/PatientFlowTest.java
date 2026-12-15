@@ -168,10 +168,10 @@ class PatientFlowTest extends IntegrationTestBase {
         mvc.perform(postJson("/appointments", booking(afternoon.getId(), patient(name, id, BIRTH, "KEEP", null))))
                 .andExpect(jsonPath("$.code").value("BOOKING_CLOSED"));
 
-        clock.set(DAY.atTime(16, 59));
+        clock.set(DAY.atTime(17, 29));
         mvc.perform(postJson("/appointments", booking(evening.getId(), patient(name, id, BIRTH, "KEEP", null))))
                 .andExpect(status().isOk());
-        clock.set(DAY.atTime(17, 0));
+        clock.set(DAY.atTime(17, 30));
         mvc.perform(postJson("/appointments", booking(evening.getId(), patient(uniqueName("晚到"), nationalId(), BIRTH, null, "0933000333"))))
                 .andExpect(jsonPath("$.code").value("BOOKING_CLOSED"));
         // 當天三個時段都已截止，可掛號日期不再列出這一天
