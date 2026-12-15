@@ -1,0 +1,49 @@
+# 診所掛號系統 CI：每次 push / PR 自動編譯並跑全部測試。
+# 整合測試用 Testcontainers 自己啟動 MySQL 8.4 容器（見 TestInfrastructure.java），
+# GitHub 的 ubuntu runner 內建 Docker，所以這裡不需要另外設定 MySQL service。
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:   # 允許在 GitHub 網頁上手動觸發
+
+# 同一分支有新的 push 時，取消還在跑的舊工作，節省時間
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: 取得程式碼
+        uses: actions/checkout@v7
+
+      - name: 安裝 JDK 25（與 pom.xml 的 java.version 一致）
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven          # 快取 ~/.m2，第二次之後下載依賴會快很多
+
+      # 使用 runner 內建的 Maven，而不是 ./mvnw：
+      # mvnw 需要 .mvn/wrapper/maven-wrapper.properties，若該資料夾沒推上 GitHub 會失敗。
+      # verify = 編譯 + 單元測試 + 整合測試 + 打包 jar
+      - name: 編譯並執行測試
+        run: mvn -B -ntp verify
+
+      # 測試失敗時上傳 surefire 報告，方便在 Actions 頁面下載查看原因
+      - name: 上傳測試報告（僅失敗時）
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          retention-days: 7
