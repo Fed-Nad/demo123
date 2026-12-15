@@ -1,5 +1,6 @@
 package com.sample.clinic_system.Entity;
 
+import com.sample.clinic_system.config.ClockConfig;
 import com.sample.clinic_system.enums.TimeSlot;
 import jakarta.persistence.*;
 import java.time.LocalDate;
@@ -51,12 +52,12 @@ public class DoctorsWeeklySchedule {
     @PrePersist
     void initializeCreatedAt() {
         if (createdAt == null) {
-            createdAt = LocalDateTime.now();
+            createdAt = LocalDateTime.now(ClockConfig.TAIPEI);
         }
     }
 
     @PreUpdate
     void touch() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now(ClockConfig.TAIPEI);
     }
 }

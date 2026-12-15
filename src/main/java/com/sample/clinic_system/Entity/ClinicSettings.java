@@ -1,5 +1,6 @@
 package com.sample.clinic_system.Entity;
 
+import com.sample.clinic_system.config.ClockConfig;
 import jakarta.persistence.*;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
@@ -63,6 +64,6 @@ public class ClinicSettings {
 
     @PreUpdate
     void touch() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now(ClockConfig.TAIPEI);
     }
 }

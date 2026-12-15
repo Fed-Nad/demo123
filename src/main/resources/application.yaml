@@ -53,6 +53,10 @@ spring:
       hibernate:
         jdbc:
           time_zone: Asia/Taipei
+        type:
+          # LocalDate／LocalTime／LocalDateTime 直接交給 JDBC driver，不依 JVM 時區換算，
+          # 避免伺服器時區不是台北時，資料庫的 08:00 被讀成 00:00。
+          java_time_use_direct_jdbc: true
         format_sql: ${JPA_FORMAT_SQL:false}
         connection:
           characterEncoding: UTF-8

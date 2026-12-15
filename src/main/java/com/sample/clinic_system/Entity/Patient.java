@@ -1,5 +1,6 @@
 package com.sample.clinic_system.Entity;
 
+import com.sample.clinic_system.config.ClockConfig;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -32,11 +33,11 @@ public class Patient {
 
     @PrePersist
     void initializeCreatedAt() {
-        createdAt = LocalDateTime.now();
+        createdAt = LocalDateTime.now(ClockConfig.TAIPEI);
     }
 
     @PreUpdate
     void touch() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now(ClockConfig.TAIPEI);
     }
 }

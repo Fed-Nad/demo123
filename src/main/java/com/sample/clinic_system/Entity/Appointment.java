@@ -1,4 +1,5 @@
 package com.sample.clinic_system.Entity;
+import com.sample.clinic_system.config.ClockConfig;
 import com.sample.clinic_system.enums.AppointmentStatus;
 import com.sample.clinic_system.enums.CancelledBy;
 import jakarta.persistence.*;
@@ -25,5 +26,5 @@ public class Appointment {
     @Enumerated(EnumType.STRING) @Column(length = 10) private CancelledBy cancelledBy;
 
     @PrePersist
-    void initializeCreatedAt() { createdAt = LocalDateTime.now(); }
+    void initializeCreatedAt() { createdAt = LocalDateTime.now(ClockConfig.TAIPEI); }
 }

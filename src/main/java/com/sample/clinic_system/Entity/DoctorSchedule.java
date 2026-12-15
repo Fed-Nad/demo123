@@ -1,5 +1,6 @@
 package com.sample.clinic_system.Entity;
 
+import com.sample.clinic_system.config.ClockConfig;
 import com.sample.clinic_system.enums.CloseSource;
 import com.sample.clinic_system.enums.ScheduleSource;
 import com.sample.clinic_system.enums.ScheduleStatus;
@@ -80,6 +81,6 @@ public class DoctorSchedule {
 
     @PreUpdate
     void touch() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now(ClockConfig.TAIPEI);
     }
 }

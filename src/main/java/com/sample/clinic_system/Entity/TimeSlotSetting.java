@@ -1,5 +1,6 @@
 package com.sample.clinic_system.Entity;
 
+import com.sample.clinic_system.config.ClockConfig;
 import com.sample.clinic_system.enums.TimeSlot;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
@@ -33,6 +34,6 @@ public class TimeSlotSetting {
 
     @PreUpdate
     void touch() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now(ClockConfig.TAIPEI);
     }
 }
