@@ -211,7 +211,6 @@ docker compose start app
 - 已部署環境不可修改已執行的 Flyway migration；結構變更請新增 V7 以後的檔案，並先備份。
 - 國定假日只內建到 2027 年底，之後請管理者每年在管理網頁新增。
 - 網頁受 Caddy 的 CSP 限制（`script-src 'self'`、`style-src 'self'`），不能使用 inline script 或 inline style。
-- `Patients-test.sql` 僅供開發測試，請勿匯入正式環境。
 - 專案尚未指定授權條款；若需公開散布，請新增 `LICENSE`。
 
 ## 文件
